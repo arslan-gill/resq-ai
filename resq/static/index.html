@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ResQ-AI — Verified multi-agent flood response planning</title>
+<link rel="stylesheet" href="/static/ui.css">
+</head>
+<body>
+<div class="app">
+  <aside class="side">
+    <div class="brand"><div class="mark">RQ</div><div>ResQ-AI<small>Flood response planning</small></div></div>
+    <nav class="nav">
+      <a href="#overview" data-p="overview">Overview</a>
+      <a href="#console" data-p="console">Operations console</a>
+      <a href="#eval" data-p="eval">Evaluation</a>
+      <a href="#runs" data-p="runs">Run history</a>
+    </nav>
+    <div class="foot">
+      <div><span class="dot" id="llmDot"></span> <span id="llmTxt">LLM: checking…</span></div>
+      <div style="margin-top:6px">Synthetic data only. Not for operational use.</div>
+    </div>
+  </aside>
+  <main>
+    <!-- OVERVIEW -->
+    <section class="page" id="p-overview">
+      <div class="hero">
+        <div class="tag">Disaster response · resource allocation</div>
+        <h1>Turn a flood of help messages into a verified, human-approved dispatch plan.</h1>
+        <p>ResQ-AI reads free-text SMS (English and Roman Urdu), extracts needs and vulnerability, merges duplicate reports,
+          computes flood-aware travel times, solves a priority-weighted integer program for stock and vehicle-hours,
+          verifies the plan against hard constraints, and waits for a duty officer before anything is dispatched.</p>
+        <a class="btn primary" href="#console">Open operations console</a>
+        <a class="btn" style="background:transparent;color:#e2e8f0" href="#eval">See evaluation</a>
+      </div>
+      <div class="grid g4" style="margin-top:16px" id="ovKpis"></div>
+      <div class="grid g2" style="margin-top:16px">
+        <div class="card"><div class="h"><h3>Research question</h3></div><div class="b">
+          <p style="margin-top:0"><b>RQ.</b> Under scarce stock and flood-restricted mobility, does a verified, priority-weighted integer-programming allocator
+            serve more critical incidents than the first-come-first-served practice and a priority-greedy heuristic, when it receives its inputs
+            from an automated text-triage stage?</p>
+          <p><b>H1.</b> MILP achieves higher weighted coverage than FCFS and greedy on paired synthetic scenarios.<br>
+             <b>H2.</b> The runtime's verify-and-replan loop yields a constraint-satisfying plan under injected tool failures.</p>
+          <p class="muted small" style="margin-bottom:0">Baselines: FCFS (arrival order, nearest depot) and priority-greedy. Metrics: critical coverage, critical served ≤2 h,
+            class-weighted coverage, people served, verifier violations, solve time. 12 seeded scenarios + 30 hand-written held-out messages + 12 fault-injection runs.</p>
+        </div></div>
+        <div class="card"><div class="h"><h3>Agent pipeline</h3></div><div class="b">
+          <div class="flow" id="ovFlow"></div>
+          <p class="muted small" style="margin-bottom:0;margin-top:12px">The planner chains tools by declared inputs/outputs. When a tool fails or the verifier rejects its output,
+            the runtime rolls back, bans that tool for the run, and re-plans with the next-best tool. Highlighted step requires human approval.</p>
+        </div></div>
+      </div>
+      <div class="card" style="margin-top:16px"><div class="h"><h3>What is real and what is simulated</h3></div><div class="b grid g3">
+        <div><b>Real</b><p class="muted small">Planner, executor, verifiers, recovery, Dijkstra routing, MILP (HiGHS via SciPy), rule-based triage, SQLite audit log, approval gate. All evaluation numbers are produced by <code>python -m eval.run_eval</code>.</p></div>
+        <div><b>Synthetic</b><p class="muted small">District map, flood extent, depots, stock and 400+ generated messages. A separate 30-message hand-written set tests triage generalisation.</p></div>
+        <div><b>Not connected</b><p class="muted small">No SMS gateway: confirmations are queued in an outbox, not sent. LLM triage is optional and only runs if an OpenAI-compatible endpoint is configured.</p></div>
+      </div></div>
+    </section>
+
+    <!-- CONSOLE -->
+    <section class="page" id="p-console">
+      <div class="hdr"><div><h1>Operations console</h1><p>Configure a scenario, run the agents, inspect the plan, approve or reject dispatch.</p></div>
+        <div id="runBadge"></div></div>
+      <div class="grid" style="grid-template-columns:300px 1fr;align-items:start">
+        <div class="card"><div class="h"><h3>Scenario</h3></div><div class="b">
+          <label class="f">Preset</label><select id="preset"></select>
+          <div id="customBox" style="display:none">
+            <label class="f">Seed</label><input id="seed" type="number" value="7">
+            <label class="f">Incidents <span class="muted" id="nv">30</span></label><input id="ninc" type="range" min="10" max="60" value="30">
+            <label class="f">Stock vs. true demand <span class="muted" id="sv">60%</span></label><input id="scar" type="range" min="20" max="120" value="60">
+            <label class="f">Flood extent</label><select id="flood"><option>high</option><option>low</option><option>none</option></select>
+          </div>
+          <label class="f">Allocation policy</label>
+          <select id="policy"><option value="auto">Auto (planner selects: MILP → greedy)</option><option value="greedy">Greedy only</option>
+            <option value="fcfs">Force FCFS baseline (verifier will test it)</option></select>
+          <label class="f">Fault injection</label>
+          <div class="chk"><input type="checkbox" id="f_solver">MILP solver fails</div>
+          <div class="chk"><input type="checkbox" id="f_route">Road-network service down</div>
+          <div class="chk"><input type="checkbox" id="f_inv">Corrupted depot inventory</div>
+          <div class="chk"><input type="checkbox" id="f_llm">LLM returns malformed output</div>
+          <div class="chk"><input type="checkbox" id="useLlm" checked>Use LLM triage if configured</div>
+          <button class="btn primary" style="width:100%;margin-top:14px" id="runBtn">Run agents</button>
+          <p class="muted small" id="runMsg" style="margin-bottom:0"></p>
+        </div></div>
+        <div class="grid">
+          <div class="grid g4" id="kpis"></div>
+          <div class="card"><div class="h"><h3>Plan &amp; execution</h3><span class="muted small" id="planNote"></span></div><div class="b"><div class="steps" id="steps"><div class="muted">Run the agents to see the plan.</div></div></div></div>
+          <div id="approvalBox"></div>
+          <div class="grid" style="grid-template-columns:1.35fr 1fr">
+            <div class="card"><div class="h"><h3>Situation map</h3><div class="legend">
+              <span><i style="background:var(--crit)"></i>critical</span><span><i style="background:var(--high)"></i>high</span>
+              <span><i style="background:var(--med)"></i>medium</span><span><i style="background:var(--low)"></i>low</span>
+              <span><i style="background:#0f172a"></i>depot</span><span><i style="background:#93c5fd"></i>flooded</span></div></div>
+              <div class="b" style="padding:6px"><svg id="map" viewBox="0 0 760 600" style="width:100%;height:auto;display:block"></svg></div></div>
+            <div class="card"><div class="h"><h3>Verification</h3></div><div class="b" id="checks"><div class="muted">No checks yet.</div></div></div>
+          </div>
+          <div class="card">
+            <div class="tabs" id="ctabs">
+              <button data-t="inc" class="on">Incidents</button><button data-t="sh">Shortages</button>
+              <button data-t="tl">Agent timeline</button><button data-t="rv">Review queue</button><button data-t="dp">Dispatch &amp; outbox</button>
+            </div>
+            <div class="tabp on" id="t-inc"><div class="scroll" id="incTable"><div class="empty">—</div></div></div>
+            <div class="tabp" id="t-sh"><div class="b" id="shortage"><div class="empty">—</div></div></div>
+            <div class="tabp" id="t-tl"><div class="b" style="padding:8px 0"><div style="padding:0 12px 8px"><select id="agentFilter" style="width:220px"><option value="">All agents</option></select></div><div class="scroll" style="max-height:520px"><ul class="tl" id="timeline"></ul></div></div></div>
+            <div class="tabp" id="t-rv"><div class="scroll" id="review"><div class="empty">—</div></div></div>
+            <div class="tabp" id="t-dp"><div class="b" id="dispatch"><div class="empty">Dispatch orders appear after human approval.</div></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EVAL -->
+    <section class="page" id="p-eval">
+      <div class="hdr"><div><h1>Evaluation</h1><p>Measured results from the reproducible harness. Synthetic scenarios; see limitations.</p></div>
+        <div><span class="muted small" id="evalAt"></span> <button class="btn" id="evalBtn">Re-run evaluation</button></div></div>
+      <div id="evalBody"><div class="empty"><span class="spin"></span></div></div>
+    </section>
+
+    <!-- RUNS -->
+    <section class="page" id="p-runs">
+      <div class="hdr"><div><h1>Run history</h1><p>Every run, its status and its full audit trail are persisted in SQLite.</p></div></div>
+      <div class="card"><div class="scroll" style="max-height:none" id="runsTable"></div></div>
+    </section>
+  </main>
+</div>
+<script src="/static/app.js"></script>
+</body>
+</html>

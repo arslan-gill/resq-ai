@@ -1,0 +1,2139 @@
+{
+  "generated_at": "2026-11-27 19:14:56",
+  "runtime_s": 4.0,
+  "scenarios": [
+    {
+      "scenario": "S01",
+      "seed": 100,
+      "scarcity": 0.4,
+      "flood": "low",
+      "n_incidents": 28,
+      "policies": {
+        "fcfs": {
+          "critical_total": 8,
+          "critical_coverage": 0.375,
+          "critical_timely": 0.375,
+          "weighted_coverage": 0.3789,
+          "incidents_served": 11,
+          "people_served": 72,
+          "mean_eta_critical_h": 1.432,
+          "solve_ms": 0.38,
+          "violations": {
+            "stock": 0,
+            "vehicle_hours": 0,
+            "reachability": 0,
+            "single": 0,
+            "priority_inversion": 4
+          }
+        },
+        "greedy": {
+          "critical_total": 8,
+          "critical_coverage": 0.625,
+          "critical_timely": 0.5,
+          "weighted_coverage": 0.5948,
+          "incidents_served": 11,
+          "people_served": 80,
+          "mean_eta_critical_h": 1.645,
+          "solve_ms": 0.28,
+          "violations": {
+            "stock": 0,
+            "vehicle_hours": 0,
+            "reachability": 0,
+            "single": 0,
+            "priority_inversion": 0
+          }
+        },
+        "milp": {
+          "critical_total": 8,
+          "critical_coverage": 0.75,
+          "critical_timely": 0.625,
+          "weighted_coverage": 0.7086,
+          "incidents_served": 12,
+          "people_served": 97,
+          "mean_eta_critical_h": 1.452,
+          "solve_ms": 11.88,
+          "violations": {
+            "stock": 0,
+            "vehicle_hours": 0,
+            "reachability": 0,
+            "single": 0,
+            "priority_inversion": 0
+          }
+        },
+        "milp_gt_triage": {
+          "critical_total": 8,
+          "critical_coverage": 0.75,
+          "critical_timely": 0.625,
+          "weighted_coverage": 0.7086,
+          "incidents_served": 12,
+          "people_served": 97,
+          "mean_eta_critical_h": 1.452,
+          "solve_ms": 8.53
+        }
+      },
+      "agent_pipeline": {
+        "status": "completed",
+        "ms": 90.7,
+        "tools": [
+          "validate_inputs",
+          "triage_rules",
+          "dedupe_and_geolocate",
+          "route_road_graph",
+          "allocate_milp",
+          "shortage_analysis",
+          "dispatch_orders",
+          "queue_notifications"
+        ],
+        "recoveries": 0
+      }
+    },
+    {
+      "scenario": "S02",
+      "seed": 101,
+      "scarcity": 0.4,
+      "flood": "low",
+      "n_incidents": 34,
+      "policies": {
+        "fcfs": {
+          "critical_total": 3,
+          "critical_coverage": 0.3333,
+          "critical_timely": 0.0,
+          "weighted_coverage": 0.3697,
+          "incidents_served": 15,
+          "people_served": 74,
+          "mean_eta_critical_h": 2.118,
+          "solve_ms": 0.62,
+          "violations": {
+            "stock": 0,
+            "vehicle_hours": 0,
+            "reachability": 0,
+            "single": 0,
+            "priority_inversion": 1
+          }
+        },
+        "greedy": {
+          "critical_total": 3,
+          "critical_coverage": 0.6667,
+          "critical_timely": 0.6667,
+          "weighted_coverage": 0.6029,
+          "incidents_served": 16,
+          "people_served": 103,
+          "mean_eta_critical_h": 1.382,
+          "solve_ms": 0.43,
+          "violations": {
+            "stock": 0,
+            "vehicle_hours": 0,
+            "reachability": 0,
+            "single": 0,
+            "priority_inversion": 0
+          }
+        },
+        "milp": {
+          "critical_total": 3,
+          "critical_coverage": 0.6667,
+          "critical_timely": 0.6667,
+          "weighted_coverage": 0.605,
+          "incidents_served": 17,
+          "people_served": 124,
+          "mean_eta_critical_h": 1.382,
+          "solve_ms": 52.16,
+          "violations": {
+            "stock": 0,
+            "vehicle_hours": 0,
+            "reachability": 0,
+            "single": 0,
+            "priority_inversion": 0
+          }
+        },
+        "milp_gt_triage": {
+          "critical_total": 3,
+          "critical_coverage": 1.0,
+          "critical_timely": 1.0,
+          "weighted_coverage": 0.8129,
+          "incidents_served": 16,
+          "people_served": 147,
+          "mean_eta_critical_h": 1.439,
+          "solve_ms": 33.07
+        }
+      },
+      "agent_pipeline": {
+        "status": "completed",
+        "ms": 124.5,
+        "tools": [
+          "validate_inputs",
+          "triage_rules",
+          "dedupe_and_geolocate",
+          "route_road_graph",
+          "allocate_milp",
+          "shortage_analysis",
+          "dispatch_orders",
+          "queue_notifications"
+        ],
+        "recoveries": 0
+      }
+    },
+    {
+      "scenario": "S03",
+      "seed": 102,
+      "scarcity": 0.4,
+      "flood": "high",
+      "n_incidents": 28,
+      "policies": {
+        "fcfs": {
+          "critical_total": 5,
+          "critical_coverage": 0.8,
+          "critical_timely": 0.8,
+          "weighted_coverage": 0.78,
+          "incidents_served": 16,
+          "people_served": 134,
+          "mean_eta_critical_h": 1.599,
+          "solve_ms": 0.37,
+          "violations": {
+            "stock": 0,
+            "vehicle_hours": 0,
+            "reachability": 0,
+            "single": 0,
+            "priority_inversion": 1
+          }
+        },
+        "greedy": {
+          "critical_total": 5,
+          "critical_coverage": 1.0,
+          "critical_timely": 1.0,
+          "weighted_coverage": 0.9329,
+          "incidents_served": 15,
+          "people_served": 119,
+          "mean_eta_critical_h": 1.539,
+          "solve_ms": 0.35,
+          "violations": {
+            "stock": 0,
+            "vehicle_hours": 0,
+            "reachability": 0,
+            "single": 0,
+            "priority_inversion": 0
+          }
+        },
+        "milp": {
+          "critical_total": 5,
+          "critical_coverage": 1.0,
+          "critical_timely": 1.0,
+          "weighted_coverage": 0.95,
+          "incidents_served": 16,
+          "people_served": 139,
+          "mean_eta_critical_h": 1.539,
+          "solve_ms": 7.27,
+          "violations": {
+            "stock": 0,
+            "vehicle_hours": 0,
+            "reachability": 0,
+            "single": 0,
+            "priority_inversion": 0
+          }
+        },
+        "milp_gt_triage": {
+          "critical_total": 5,
+          "critical_coverage": 1.0,
+          "critical_timely": 1.0,
+          "weighted_coverage": 0.95,
+          "incidents_served": 16,
+          "people_served": 139,
+          "mean_eta_critical_h": 1.539,
+          "solve_ms": 8.0
+        }
+      },
+      "agent_pipeline": {
+        "status": "completed",
+        "ms": 29.3,
+        "tools": [
+          "validate_inputs",
+          "triage_rules",
+          "dedupe_and_geolocate",
+          "route_road_graph",
+          "allocate_milp",
+          "shortage_analysis",
+          "dispatch_orders",
+          "queue_notifications"
+        ],
+        "recoveries": 0
+      }
+    },
+    {
+      "scenario": "S04",
+      "seed": 103,
+      "scarcity": 0.4,
+      "flood": "high",
+      "n_incidents": 34,
+      "policies": {
+        "fcfs": {
+          "critical_total": 6,
+          "critical_coverage": 0.3333,
+          "critical_timely": 0.3333,
+          "weighted_coverage": 0.3661,
+          "incidents_served": 15,
+          "people_served": 107,
+          "mean_eta_critical_h": 0.715,
+          "solve_ms": 0.4,
+          "violations": {
+            "stock": 0,
+            "vehicle_hours": 0,
+            "reachability": 0,
+            "single": 0,
+            "priority_inversion": 4
+          }
+        },
+        "greedy": {
+          "critical_total": 6,
+          "critical_coverage": 0.8333,
+          "critical_timely": 0.5,
+          "weighted_coverage": 0.7437,
+          "incidents_served": 14,
+          "people_served": 111,
+          "mean_eta_critical_h": 1.37,
+          "solve_ms": 0.35,
+          "violations": {
+            "stock": 0,
+            "vehicle_hours": 0,
+            "reachability": 0,
+            "single": 0,
+            "priority_inversion": 0
+          }
+        },
+        "milp": {
+          "critical_total": 6,
+          "critical_coverage": 0.8333,
+          "critical_timely": 0.5,
+          "weighted_coverage": 0.7451,
+          "incidents_served": 15,
+          "people_served": 127,
+          "mean_eta_critical_h": 1.376,
+          "solve_ms": 8.02,
+          "violations": {
+            "stock": 0,
+            "vehicle_hours": 0,
+            "reachability": 0,
+            "single": 0,
+            "priority_inversion": 0
+          }
+        },
+        "milp_gt_triage": {
+          "critical_total": 6,
+          "critical_coverage": 0.8333,
+          "critical_timely": 0.5,
+          "weighted_coverage": 0.7437,
+          "incidents_served": 14,
+          "people_served": 118,
+          "mean_eta_critical_h": 1.376,
+          "solve_ms": 14.54
+        }
+      },
+      "agent_pipeline": {
+        "status": "completed",
+        "ms": 94.3,
+        "tools": [
+          "validate_inputs",
+          "triage_rules",
+          "dedupe_and_geolocate",
+          "route_road_graph",
+          "allocate_milp",
+          "shortage_analysis",
+          "dispatch_orders",
+          "queue_notifications"
+        ],
+        "recoveries": 0
+      }
+    },
+    {
+      "scenario": "S05",
+      "seed": 104,
+      "scarcity": 0.7,
+      "flood": "low",
+      "n_incidents": 28,
+      "policies": {
+        "fcfs": {
+          "critical_total": 7,
+          "critical_coverage": 0.7143,
+          "critical_timely": 0.7143,
+          "weighted_coverage": 0.6978,
+          "incidents_served": 19,
+          "people_served": 97,
+          "mean_eta_critical_h": 1.355,
+          "solve_ms": 0.29,
+          "violations": {
+            "stock": 0,
+            "vehicle_hours": 0,
+            "reachability": 0,
+            "single": 0,
+            "priority_inversion": 4
+          }
+        },
+        "greedy": {
+          "critical_total": 7,
+          "critical_coverage": 1.0,
+          "critical_timely": 1.0,
+          "weighted_coverage": 0.9802,
+          "incidents_served": 19,
+          "people_served": 103,
+          "mean_eta_critical_h": 1.362,
+          "solve_ms": 0.29,
+          "violations": {
+            "stock": 0,
+            "vehicle_hours": 0,
+            "reachability": 0,
+            "single": 0,
+            "priority_inversion": 0
+          }
+        },
+        "milp": {
+          "critical_total": 7,
+          "critical_coverage": 1.0,
+          "critical_timely": 1.0,
+          "weighted_coverage": 0.9802,
+          "incidents_served": 19,
+          "people_served": 103,
+          "mean_eta_critical_h": 1.362,
+          "solve_ms": 17.66,
+          "violations": {
+            "stock": 0,
+            "vehicle_hours": 0,
+            "reachability": 0,
+            "single": 0,
+            "priority_inversion": 0
+          }
+        },
+        "milp_gt_triage": {
+          "critical_total": 7,
+          "critical_coverage": 1.0,
+          "critical_timely": 0.8571,
+          "weighted_coverage": 0.9776,
+          "incidents_served": 17,
+          "people_served": 105,
+          "mean_eta_critical_h": 1.44,
+          "solve_ms": 11.65
+        }
+      },
+      "agent_pipeline": {
+        "status": "completed",
+        "ms": 71.3,
+        "tools": [
+          "validate_inputs",
+          "triage_rules",
+          "dedupe_and_geolocate",
+          "route_road_graph",
+          "allocate_milp",
+          "shortage_analysis",
+          "dispatch_orders",
+          "queue_notifications"
+        ],
+        "recoveries": 0
+      }
+    },
+    {
+      "scenario": "S06",
+      "seed": 105,
+      "scarcity": 0.7,
+      "flood": "low",
+      "n_incidents": 34,
+      "policies": {
+        "fcfs": {
+          "critical_total": 11,
+          "critical_coverage": 0.7273,
+          "critical_timely": 0.5455,
+          "weighted_coverage": 0.718,
+          "incidents_served": 23,
+          "people_served": 131,
+          "mean_eta_critical_h": 1.674,
+          "solve_ms": 0.37,
+          "violations": {
+            "stock": 0,
+            "vehicle_hours": 0,
+            "reachability": 0,
+            "single": 0,
+            "priority_inversion": 1
+          }
+        },
+        "greedy": {
+          "critical_total": 11,
+          "critical_coverage": 0.9091,
+          "critical_timely": 0.7273,
+          "weighted_coverage": 0.8557,
+          "incidents_served": 15,
+          "people_served": 118,
+          "mean_eta_critical_h": 1.486,
+          "solve_ms": 0.34,
+          "violations": {
+            "stock": 0,
+            "vehicle_hours": 0,
+            "reachability": 0,
+            "single": 0,
+            "priority_inversion": 0
+          }
+        },
+        "milp": {
+          "critical_total": 11,
+          "critical_coverage": 0.9091,
+          "critical_timely": 0.7273,
+          "weighted_coverage": 0.8557,
+          "incidents_served": 15,
+          "people_served": 118,
+          "mean_eta_critical_h": 1.486,
+          "solve_ms": 30.52,
+          "violations": {
+            "stock": 0,
+            "vehicle_hours": 0,
+            "reachability": 0,
+            "single": 0,
+            "priority_inversion": 0
+          }
+        },
+        "milp_gt_triage": {
+          "critical_total": 11,
+          "critical_coverage": 0.7273,
+          "critical_timely": 0.3636,
+          "weighted_coverage": 0.702,
+          "incidents_served": 18,
+          "people_served": 106,
+          "mean_eta_critical_h": 1.703,
+          "solve_ms": 87.65
+        }
+      },
+      "agent_pipeline": {
+        "status": "completed",
+        "ms": 83.8,
+        "tools": [
+          "validate_inputs",
+          "triage_rules",
+          "dedupe_and_geolocate",
+          "route_road_graph",
+          "allocate_milp",
+          "shortage_analysis",
+          "dispatch_orders",
+          "queue_notifications"
+        ],
+        "recoveries": 0
+      }
+    },
+    {
+      "scenario": "S07",
+      "seed": 106,
+      "scarcity": 0.7,
+      "flood": "high",
+      "n_incidents": 28,
+      "policies": {
+        "fcfs": {
+          "critical_total": 6,
+          "critical_coverage": 0.5,
+          "critical_timely": 0.3333,
+          "weighted_coverage": 0.5134,
+          "incidents_served": 15,
+          "people_served": 94,
+          "mean_eta_critical_h": 1.387,
+          "solve_ms": 0.31,
+          "violations": {
+            "stock": 0,
+            "vehicle_hours": 0,
+            "reachability": 0,
+            "single": 0,
+            "priority_inversion": 3
+          }
+        },
+        "greedy": {
+          "critical_total": 6,
+          "critical_coverage": 1.0,
+          "critical_timely": 0.8333,
+          "weighted_coverage": 0.8886,
+          "incidents_served": 16,
+          "people_served": 105,
+          "mean_eta_critical_h": 1.172,
+          "solve_ms": 0.28,
+          "violations": {
+            "stock": 0,
+            "vehicle_hours": 0,
+            "reachability": 0,
+            "single": 0,
+            "priority_inversion": 0
+          }
+        },
+        "milp": {
+          "critical_total": 6,
+          "critical_coverage": 1.0,
+          "critical_timely": 0.8333,
+          "weighted_coverage": 0.9153,
+          "incidents_served": 17,
+          "people_served": 100,
+          "mean_eta_critical_h": 1.172,
+          "solve_ms": 7.42,
+          "violations": {
+            "stock": 0,
+            "vehicle_hours": 0,
+            "reachability": 0,
+            "single": 0,
+            "priority_inversion": 0
+          }
+        },
+        "milp_gt_triage": {
+          "critical_total": 6,
+          "critical_coverage": 1.0,
+          "critical_timely": 0.8333,
+          "weighted_coverage": 0.9019,
+          "incidents_served": 16,
+          "people_served": 94,
+          "mean_eta_critical_h": 1.172,
+          "solve_ms": 17.12
+        }
+      },
+      "agent_pipeline": {
+        "status": "completed",
+        "ms": 32.1,
+        "tools": [
+          "validate_inputs",
+          "triage_rules",
+          "dedupe_and_geolocate",
+          "route_road_graph",
+          "allocate_milp",
+          "shortage_analysis",
+          "dispatch_orders",
+          "queue_notifications"
+        ],
+        "recoveries": 0
+      }
+    },
+    {
+      "scenario": "S08",
+      "seed": 107,
+      "scarcity": 0.7,
+      "flood": "high",
+      "n_incidents": 34,
+      "policies": {
+        "fcfs": {
+          "critical_total": 7,
+          "critical_coverage": 0.4286,
+          "critical_timely": 0.2857,
+          "weighted_coverage": 0.4389,
+          "incidents_served": 18,
+          "people_served": 104,
+          "mean_eta_critical_h": 1.565,
+          "solve_ms": 0.5,
+          "violations": {
+            "stock": 0,
+            "vehicle_hours": 0,
+            "reachability": 0,
+            "single": 0,
+            "priority_inversion": 7
+          }
+        },
+        "greedy": {
+          "critical_total": 7,
+          "critical_coverage": 0.8571,
+          "critical_timely": 0.7143,
+          "weighted_coverage": 0.7892,
+          "incidents_served": 20,
+          "people_served": 101,
+          "mean_eta_critical_h": 1.442,
+          "solve_ms": 0.44,
+          "violations": {
+            "stock": 0,
+            "vehicle_hours": 0,
+            "reachability": 0,
+            "single": 0,
+            "priority_inversion": 0
+          }
+        },
+        "milp": {
+          "critical_total": 7,
+          "critical_coverage": 0.8571,
+          "critical_timely": 0.7143,
+          "weighted_coverage": 0.7998,
+          "incidents_served": 18,
+          "people_served": 111,
+          "mean_eta_critical_h": 1.508,
+          "solve_ms": 20.55,
+          "violations": {
+            "stock": 0,
+            "vehicle_hours": 0,
+            "reachability": 0,
+            "single": 0,
+            "priority_inversion": 0
+          }
+        },
+        "milp_gt_triage": {
+          "critical_total": 7,
+          "critical_coverage": 0.8571,
+          "critical_timely": 0.7143,
+          "weighted_coverage": 0.8129,
+          "incidents_served": 19,
+          "people_served": 111,
+          "mean_eta_critical_h": 1.508,
+          "solve_ms": 20.61
+        }
+      },
+      "agent_pipeline": {
+        "status": "completed",
+        "ms": 63.0,
+        "tools": [
+          "validate_inputs",
+          "triage_rules",
+          "dedupe_and_geolocate",
+          "route_road_graph",
+          "allocate_milp",
+          "shortage_analysis",
+          "dispatch_orders",
+          "queue_notifications"
+        ],
+        "recoveries": 0
+      }
+    },
+    {
+      "scenario": "S09",
+      "seed": 108,
+      "scarcity": 1.0,
+      "flood": "low",
+      "n_incidents": 28,
+      "policies": {
+        "fcfs": {
+          "critical_total": 4,
+          "critical_coverage": 0.5,
+          "critical_timely": 0.25,
+          "weighted_coverage": 0.4919,
+          "incidents_served": 17,
+          "people_served": 124,
+          "mean_eta_critical_h": 1.929,
+          "solve_ms": 0.36,
+          "violations": {
+            "stock": 0,
+            "vehicle_hours": 0,
+            "reachability": 0,
+            "single": 0,
+            "priority_inversion": 2
+          }
+        },
+        "greedy": {
+          "critical_total": 4,
+          "critical_coverage": 0.75,
+          "critical_timely": 0.75,
+          "weighted_coverage": 0.7724,
+          "incidents_served": 19,
+          "people_served": 172,
+          "mean_eta_critical_h": 1.514,
+          "solve_ms": 0.36,
+          "violations": {
+            "stock": 0,
+            "vehicle_hours": 0,
+            "reachability": 0,
+            "single": 0,
+            "priority_inversion": 0
+          }
+        },
+        "milp": {
+          "critical_total": 4,
+          "critical_coverage": 0.75,
+          "critical_timely": 0.75,
+          "weighted_coverage": 0.7722,
+          "incidents_served": 18,
+          "people_served": 166,
+          "mean_eta_critical_h": 1.47,
+          "solve_ms": 21.86,
+          "violations": {
+            "stock": 0,
+            "vehicle_hours": 0,
+            "reachability": 0,
+            "single": 0,
+            "priority_inversion": 0
+          }
+        },
+        "milp_gt_triage": {
+          "critical_total": 4,
+          "critical_coverage": 0.75,
+          "critical_timely": 0.75,
+          "weighted_coverage": 0.7744,
+          "incidents_served": 19,
+          "people_served": 174,
+          "mean_eta_critical_h": 1.47,
+          "solve_ms": 37.54
+        }
+      },
+      "agent_pipeline": {
+        "status": "completed",
+        "ms": 67.4,
+        "tools": [
+          "validate_inputs",
+          "triage_rules",
+          "dedupe_and_geolocate",
+          "route_road_graph",
+          "allocate_milp",
+          "shortage_analysis",
+          "dispatch_orders",
+          "queue_notifications"
+        ],
+        "recoveries": 0
+      }
+    },
+    {
+      "scenario": "S10",
+      "seed": 109,
+      "scarcity": 1.0,
+      "flood": "low",
+      "n_incidents": 34,
+      "policies": {
+        "fcfs": {
+          "critical_total": 9,
+          "critical_coverage": 0.4444,
+          "critical_timely": 0.2222,
+          "weighted_coverage": 0.4591,
+          "incidents_served": 20,
+          "people_served": 124,
+          "mean_eta_critical_h": 1.904,
+          "solve_ms": 0.41,
+          "violations": {
+            "stock": 0,
+            "vehicle_hours": 0,
+            "reachability": 0,
+            "single": 0,
+            "priority_inversion": 4
+          }
+        },
+        "greedy": {
+          "critical_total": 9,
+          "critical_coverage": 0.8889,
+          "critical_timely": 0.6667,
+          "weighted_coverage": 0.8716,
+          "incidents_served": 20,
+          "people_served": 142,
+          "mean_eta_critical_h": 1.508,
+          "solve_ms": 0.38,
+          "violations": {
+            "stock": 0,
+            "vehicle_hours": 0,
+            "reachability": 0,
+            "single": 0,
+            "priority_inversion": 0
+          }
+        },
+        "milp": {
+          "critical_total": 9,
+          "critical_coverage": 0.8889,
+          "critical_timely": 0.6667,
+          "weighted_coverage": 0.8716,
+          "incidents_served": 20,
+          "people_served": 142,
+          "mean_eta_critical_h": 1.508,
+          "solve_ms": 17.58,
+          "violations": {
+            "stock": 0,
+            "vehicle_hours": 0,
+            "reachability": 0,
+            "single": 0,
+            "priority_inversion": 0
+          }
+        },
+        "milp_gt_triage": {
+          "critical_total": 9,
+          "critical_coverage": 0.8889,
+          "critical_timely": 0.6667,
+          "weighted_coverage": 0.8613,
+          "incidents_served": 19,
+          "people_served": 134,
+          "mean_eta_critical_h": 1.508,
+          "solve_ms": 12.49
+        }
+      },
+      "agent_pipeline": {
+        "status": "completed",
+        "ms": 95.9,
+        "tools": [
+          "validate_inputs",
+          "triage_rules",
+          "dedupe_and_geolocate",
+          "route_road_graph",
+          "allocate_milp",
+          "shortage_analysis",
+          "dispatch_orders",
+          "queue_notifications"
+        ],
+        "recoveries": 0
+      }
+    },
+    {
+      "scenario": "S11",
+      "seed": 110,
+      "scarcity": 1.0,
+      "flood": "high",
+      "n_incidents": 28,
+      "policies": {
+        "fcfs": {
+          "critical_total": 9,
+          "critical_coverage": 0.6667,
+          "critical_timely": 0.4444,
+          "weighted_coverage": 0.6813,
+          "incidents_served": 21,
+          "people_served": 144,
+          "mean_eta_critical_h": 1.453,
+          "solve_ms": 0.39,
+          "violations": {
+            "stock": 0,
+            "vehicle_hours": 0,
+            "reachability": 0,
+            "single": 0,
+            "priority_inversion": 2
+          }
+        },
+        "greedy": {
+          "critical_total": 9,
+          "critical_coverage": 0.8889,
+          "critical_timely": 0.7778,
+          "weighted_coverage": 0.8641,
+          "incidents_served": 20,
+          "people_served": 151,
+          "mean_eta_critical_h": 1.439,
+          "solve_ms": 0.36,
+          "violations": {
+            "stock": 0,
+            "vehicle_hours": 0,
+            "reachability": 0,
+            "single": 0,
+            "priority_inversion": 0
+          }
+        },
+        "milp": {
+          "critical_total": 9,
+          "critical_coverage": 0.8889,
+          "critical_timely": 0.7778,
+          "weighted_coverage": 0.8641,
+          "incidents_served": 20,
+          "people_served": 156,
+          "mean_eta_critical_h": 1.439,
+          "solve_ms": 15.05,
+          "violations": {
+            "stock": 0,
+            "vehicle_hours": 0,
+            "reachability": 0,
+            "single": 0,
+            "priority_inversion": 0
+          }
+        },
+        "milp_gt_triage": {
+          "critical_total": 9,
+          "critical_coverage": 0.8889,
+          "critical_timely": 0.6667,
+          "weighted_coverage": 0.8539,
+          "incidents_served": 19,
+          "people_served": 150,
+          "mean_eta_critical_h": 1.482,
+          "solve_ms": 14.42
+        }
+      },
+      "agent_pipeline": {
+        "status": "completed",
+        "ms": 52.9,
+        "tools": [
+          "validate_inputs",
+          "triage_rules",
+          "dedupe_and_geolocate",
+          "route_road_graph",
+          "allocate_milp",
+          "shortage_analysis",
+          "dispatch_orders",
+          "queue_notifications"
+        ],
+        "recoveries": 0
+      }
+    },
+    {
+      "scenario": "S12",
+      "seed": 111,
+      "scarcity": 1.0,
+      "flood": "high",
+      "n_incidents": 34,
+      "policies": {
+        "fcfs": {
+          "critical_total": 10,
+          "critical_coverage": 0.4,
+          "critical_timely": 0.4,
+          "weighted_coverage": 0.4097,
+          "incidents_served": 20,
+          "people_served": 176,
+          "mean_eta_critical_h": 1.212,
+          "solve_ms": 0.4,
+          "violations": {
+            "stock": 0,
+            "vehicle_hours": 0,
+            "reachability": 0,
+            "single": 0,
+            "priority_inversion": 3
+          }
+        },
+        "greedy": {
+          "critical_total": 10,
+          "critical_coverage": 0.6,
+          "critical_timely": 0.6,
+          "weighted_coverage": 0.5934,
+          "incidents_served": 21,
+          "people_served": 182,
+          "mean_eta_critical_h": 1.326,
+          "solve_ms": 0.37,
+          "violations": {
+            "stock": 0,
+            "vehicle_hours": 0,
+            "reachability": 0,
+            "single": 0,
+            "priority_inversion": 0
+          }
+        },
+        "milp": {
+          "critical_total": 10,
+          "critical_coverage": 0.8,
+          "critical_timely": 0.8,
+          "weighted_coverage": 0.7681,
+          "incidents_served": 22,
+          "people_served": 181,
+          "mean_eta_critical_h": 1.355,
+          "solve_ms": 34.04,
+          "violations": {
+            "stock": 0,
+            "vehicle_hours": 0,
+            "reachability": 0,
+            "single": 0,
+            "priority_inversion": 0
+          }
+        },
+        "milp_gt_triage": {
+          "critical_total": 10,
+          "critical_coverage": 0.8,
+          "critical_timely": 0.8,
+          "weighted_coverage": 0.759,
+          "incidents_served": 22,
+          "people_served": 182,
+          "mean_eta_critical_h": 1.355,
+          "solve_ms": 24.04
+        }
+      },
+      "agent_pipeline": {
+        "status": "completed",
+        "ms": 67.3,
+        "tools": [
+          "validate_inputs",
+          "triage_rules",
+          "dedupe_and_geolocate",
+          "route_road_graph",
+          "allocate_milp",
+          "shortage_analysis",
+          "dispatch_orders",
+          "queue_notifications"
+        ],
+        "recoveries": 0
+      }
+    }
+  ],
+  "allocation_summary": {
+    "policies": {
+      "fcfs": {
+        "critical_coverage": {
+          "mean": 0.5186,
+          "std": 0.1583
+        },
+        "critical_timely": {
+          "mean": 0.392,
+          "std": 0.2077
+        },
+        "weighted_coverage": {
+          "mean": 0.5254,
+          "std": 0.1454
+        },
+        "people_served": {
+          "mean": 115.0833,
+          "std": 28.6079
+        },
+        "solve_ms": {
+          "mean": 0.4,
+          "std": 0.083
+        },
+        "total_violations": {
+          "stock": 0,
+          "vehicle_hours": 0,
+          "reachability": 0,
+          "single": 0,
+          "priority_inversion": 36
+        }
+      },
+      "greedy": {
+        "critical_coverage": {
+          "mean": 0.8349,
+          "std": 0.1379
+        },
+        "critical_timely": {
+          "mean": 0.728,
+          "std": 0.1555
+        },
+        "weighted_coverage": {
+          "mean": 0.7908,
+          "std": 0.1281
+        },
+        "people_served": {
+          "mean": 123.9167,
+          "std": 29.8034
+        },
+        "solve_ms": {
+          "mean": 0.3525,
+          "std": 0.0495
+        },
+        "total_violations": {
+          "stock": 0,
+          "vehicle_hours": 0,
+          "reachability": 0,
+          "single": 0,
+          "priority_inversion": 0
+        }
+      },
+      "milp": {
+        "critical_coverage": {
+          "mean": 0.862,
+          "std": 0.1036
+        },
+        "critical_timely": {
+          "mean": 0.7551,
+          "std": 0.138
+        },
+        "weighted_coverage": {
+          "mean": 0.8196,
+          "std": 0.1029
+        },
+        "people_served": {
+          "mean": 130.3333,
+          "std": 25.924
+        },
+        "solve_ms": {
+          "mean": 20.3342,
+          "std": 12.6164
+        },
+        "total_violations": {
+          "stock": 0,
+          "vehicle_hours": 0,
+          "reachability": 0,
+          "single": 0,
+          "priority_inversion": 0
+        }
+      },
+      "milp_gt_triage": {
+        "critical_coverage": {
+          "mean": 0.8746,
+          "std": 0.1015
+        },
+        "critical_timely": {
+          "mean": 0.7314,
+          "std": 0.179
+        },
+        "weighted_coverage": {
+          "mean": 0.8215,
+          "std": 0.0863
+        },
+        "people_served": {
+          "mean": 129.75,
+          "std": 28.1606
+        },
+        "solve_ms": {
+          "mean": 24.1383,
+          "std": 21.0893
+        }
+      }
+    },
+    "tests": {
+      "milp_vs_fcfs:weighted_coverage": {
+        "mean_diff": 0.2942,
+        "wins": 12,
+        "ties": 0,
+        "losses": 0,
+        "wilcoxon_p": 0.00049
+      },
+      "milp_vs_fcfs:critical_coverage": {
+        "mean_diff": 0.3434,
+        "wins": 12,
+        "ties": 0,
+        "losses": 0,
+        "wilcoxon_p": 0.00049
+      },
+      "milp_vs_greedy:weighted_coverage": {
+        "mean_diff": 0.0288,
+        "wins": 7,
+        "ties": 4,
+        "losses": 1,
+        "wilcoxon_p": 0.01562
+      },
+      "milp_vs_greedy:critical_coverage": {
+        "mean_diff": 0.0271,
+        "wins": 2,
+        "ties": 10,
+        "losses": 0,
+        "wilcoxon_p": 0.5
+      }
+    },
+    "weighted_coverage_by_scarcity": {
+      "0.4": {
+        "fcfs": 0.4737,
+        "greedy": 0.7186,
+        "milp": 0.7522,
+        "milp_gt_triage": 0.8038
+      },
+      "0.7": {
+        "fcfs": 0.592,
+        "greedy": 0.8784,
+        "milp": 0.8878,
+        "milp_gt_triage": 0.8486
+      },
+      "1.0": {
+        "fcfs": 0.5105,
+        "greedy": 0.7754,
+        "milp": 0.819,
+        "milp_gt_triage": 0.8121
+      }
+    }
+  },
+  "triage": {
+    "heldout_handwritten": {
+      "n": 30,
+      "needs_precision": 1.0,
+      "needs_recall": 0.7692,
+      "needs_f1": 0.8696,
+      "vulns_precision": 1.0,
+      "vulns_recall": 0.8,
+      "vulns_f1": 0.8889,
+      "hazards_precision": 1.0,
+      "hazards_recall": 0.9167,
+      "hazards_f1": 0.9565,
+      "people_exact": 0.8333,
+      "location_acc": 1.0,
+      "priority_class_acc": 0.8,
+      "errors": [
+        {
+          "text": "Assalam o alaikum, 7 of us stuck on top of the school building at Girls High School, water up to the windows now",
+          "pred": {
+            "people": 7,
+            "needs": [
+              "rescue"
+            ],
+            "vulns": [],
+            "hazards": [
+              "trapped"
+            ],
+            "cls": "high"
+          },
+          "gt": {
+            "people": 7,
+            "needs": [
+              "rescue"
+            ],
+            "vulns": [],
+            "hazards": [
+              "trapped",
+              "rising_water"
+            ],
+            "cls": "critical"
+          }
+        },
+        {
+          "text": "Pul Bagar mein 12 afraad hain, khana aur pani dono khatam. bachay bhooke hain",
+          "pred": {
+            "people": 12,
+            "needs": [
+              "food"
+            ],
+            "vulns": [
+              "child"
+            ],
+            "hazards": [],
+            "cls": "medium"
+          },
+          "gt": {
+            "people": 12,
+            "needs": [
+              "food",
+              "water"
+            ],
+            "vulns": [
+              "child"
+            ],
+            "hazards": [],
+            "cls": "medium"
+          }
+        },
+        {
+          "text": "URGENT woman in labour at Dera Sultan, roads cut off, need boat and doctor",
+          "pred": {
+            "people": 4,
+            "needs": [
+              "medical"
+            ],
+            "vulns": [
+              "pregnant"
+            ],
+            "hazards": [],
+            "cls": "high"
+          },
+          "gt": {
+            "people": 1,
+            "needs": [
+              "rescue",
+              "medical"
+            ],
+            "vulns": [
+              "pregnant"
+            ],
+            "hazards": [],
+            "cls": "high"
+          }
+        },
+        {
+          "text": "Snake bite victim at Mauza Khokhar!! need antivenom asap. 3 people with him",
+          "pred": {
+            "people": 3,
+            "needs": [
+              "medical"
+            ],
+            "vulns": [],
+            "hazards": [],
+            "cls": "medium"
+          },
+          "gt": {
+            "people": 4,
+            "needs": [
+              "medical"
+            ],
+            "vulns": [
+              "injured"
+            ],
+            "hazards": [],
+            "cls": "high"
+          }
+        },
+        {
+          "text": "newborn baby needs milk and clean water, Mohalla Qasaban, 6 family members",
+          "pred": {
+            "people": 6,
+            "needs": [
+              "water"
+            ],
+            "vulns": [
+              "child"
+            ],
+            "hazards": [],
+            "cls": "medium"
+          },
+          "gt": {
+            "people": 6,
+            "needs": [
+              "food",
+              "water"
+            ],
+            "vulns": [
+              "child"
+            ],
+            "hazards": [],
+            "cls": "medium"
+          }
+        },
+        {
+          "text": "Man unconscious after electric shock near Wapda Grid, need ambulance. 2 people",
+          "pred": {
+            "people": 2,
+            "needs": [
+              "medical"
+            ],
+            "vulns": [],
+            "hazards": [],
+            "cls": "medium"
+          },
+          "gt": {
+            "people": 2,
+            "needs": [
+              "medical"
+            ],
+            "vulns": [
+              "injured"
+            ],
+            "hazards": [],
+            "cls": "high"
+          }
+        },
+        {
+          "text": "Water entering houses at Kacha Pakka, 15 people want to leave, need boats",
+          "pred": {
+            "people": 15,
+            "needs": [],
+            "vulns": [],
+            "hazards": [
+              "rising_water"
+            ],
+            "cls": "medium"
+          },
+          "gt": {
+            "people": 15,
+            "needs": [
+              "rescue"
+            ],
+            "vulns": [],
+            "hazards": [
+              "rising_water"
+            ],
+            "cls": "high"
+          }
+        },
+        {
+          "text": "We have no food or water at Shah Jamal since the flood came. family of eight",
+          "pred": {
+            "people": 8,
+            "needs": [
+              "food"
+            ],
+            "vulns": [],
+            "hazards": [],
+            "cls": "low"
+          },
+          "gt": {
+            "people": 8,
+            "needs": [
+              "food",
+              "water"
+            ],
+            "vulns": [],
+            "hazards": [],
+            "cls": "low"
+          }
+        },
+        {
+          "text": "Need oxygen cylinder for asthma patient, Bhatta Chowk, 4 people",
+          "pred": {
+            "people": 4,
+            "needs": [],
+            "vulns": [
+              "chronic"
+            ],
+            "hazards": [],
+            "cls": "low"
+          },
+          "gt": {
+            "people": 4,
+            "needs": [
+              "medical"
+            ],
+            "vulns": [
+              "chronic"
+            ],
+            "hazards": [],
+            "cls": "high"
+          }
+        },
+        {
+          "text": "my grandfather broke his hip, Talab Sarai, we cannot carry him out, water rising, 5 of us",
+          "pred": {
+            "people": 5,
+            "needs": [],
+            "vulns": [
+              "elderly"
+            ],
+            "hazards": [
+              "rising_water"
+            ],
+            "cls": "medium"
+          },
+          "gt": {
+            "people": 5,
+            "needs": [
+              "rescue",
+              "medical"
+            ],
+            "vulns": [
+              "elderly",
+              "injured"
+            ],
+            "hazards": [
+              "rising_water"
+            ],
+            "cls": "critical"
+          }
+        },
+        {
+          "text": "Sabzi Mandi: dialysis patient missed 2 sessions, needs transport to hospital, 3 people",
+          "pred": {
+            "people": 3,
+            "needs": [
+              "medical"
+            ],
+            "vulns": [
+              "chronic"
+            ],
+            "hazards": [],
+            "cls": "high"
+          },
+          "gt": {
+            "people": 3,
+            "needs": [
+              "rescue",
+              "medical"
+            ],
+            "vulns": [
+              "chronic"
+            ],
+            "hazards": [],
+            "cls": "high"
+          }
+        }
+      ]
+    },
+    "generated_in_distribution": {
+      "n": 426,
+      "needs_precision": 0.9576,
+      "needs_recall": 1.0,
+      "needs_f1": 0.9783,
+      "vulns_precision": 1.0,
+      "vulns_recall": 1.0,
+      "vulns_f1": 1.0,
+      "hazards_precision": 1.0,
+      "hazards_recall": 1.0,
+      "hazards_f1": 1.0,
+      "people_exact": 1.0,
+      "location_acc": 0.9648,
+      "priority_class_acc": 0.9836,
+      "errors": [
+        {
+          "text": "25 villagers here in Sugar Mill Colony. cannot leave the house, dialysis patient with us, hamein yahan se nikalo, pani barh raha hai. Please help.",
+          "pred": {
+            "people": 25,
+            "needs": [
+              "medical",
+              "rescue"
+            ],
+            "vulns": [
+              "chronic"
+            ],
+            "hazards": [
+              "rising_water",
+              "trapped"
+            ],
+            "cls": "critical"
+          },
+          "gt": {
+            "people": 25,
+            "needs": [
+              "rescue"
+            ],
+            "vulns": [
+              "chronic"
+            ],
+            "hazards": [
+              "rising_water",
+              "trapped"
+            ],
+            "cls": "critical"
+          }
+        },
+        {
+          "text": "We are 15 people Basti Noor ke paas. dialysis patient with us, need drinking water, need food, one wheelchair user. Please help.",
+          "pred": {
+            "people": 15,
+            "needs": [
+              "food",
+              "medical",
+              "water"
+            ],
+            "vulns": [
+              "chronic",
+              "disabled"
+            ],
+            "hazards": [],
+            "cls": "high"
+          },
+          "gt": {
+            "people": 15,
+            "needs": [
+              "food",
+              "water"
+            ],
+            "vulns": [
+              "chronic",
+              "disabled"
+            ],
+            "hazards": [],
+            "cls": "high"
+          }
+        },
+        {
+          "text": "Hum 7 log hain in Sugar Mill Colny. dialysis patient with us, khana khatam ho gaya.",
+          "pred": {
+            "people": 7,
+            "needs": [
+              "food",
+              "medical"
+            ],
+            "vulns": [
+              "chronic"
+            ],
+            "hazards": [],
+            "cls": "high"
+          },
+          "gt": {
+            "people": 7,
+            "needs": [
+              "food"
+            ],
+            "vulns": [
+              "chronic"
+            ],
+            "hazards": [],
+            "cls": "medium"
+          }
+        },
+        {
+          "text": "Family of three close to Ghant Ghar. small children with us, diabetic needs insulin, hamein yahan se nikalo, elderly people with us, water is rising fast, trapped on the roof.",
+          "pred": {
+            "people": 3,
+            "needs": [
+              "medical",
+              "rescue"
+            ],
+            "vulns": [
+              "child",
+              "chronic",
+              "elderly"
+            ],
+            "hazards": [
+              "rising_water",
+              "trapped"
+            ],
+            "cls": "critical"
+          },
+          "gt": {
+            "people": 3,
+            "needs": [
+              "rescue"
+            ],
+            "vulns": [
+              "child",
+              "chronic",
+              "elderly"
+            ],
+            "hazards": [
+              "rising_water",
+              "trapped"
+            ],
+            "cls": "critical"
+          }
+        },
+        {
+          "text": "Six family members stuck close to Ghanta Ghr. diabetic needs insulin, hamein yahan se nikalo. Phone battery low.",
+          "pred": {
+            "people": 6,
+            "needs": [
+              "medical",
+              "rescue"
+            ],
+            "vulns": [
+              "chronic"
+            ],
+            "hazards": [],
+            "cls": "high"
+          },
+          "gt": {
+            "people": 6,
+            "needs": [
+              "rescue"
+            ],
+            "vulns": [
+              "chronic"
+            ],
+            "hazards": [],
+            "cls": "high"
+          }
+        },
+        {
+          "text": "Family of six in Wapda Grid. out of food since yesterday, diabetic needs insulin, buzurg hain saath. Please help.",
+          "pred": {
+            "people": 6,
+            "needs": [
+              "food",
+              "medical"
+            ],
+            "vulns": [
+              "chronic",
+              "elderly"
+            ],
+            "hazards": [],
+            "cls": "high"
+          },
+          "gt": {
+            "people": 6,
+            "needs": [
+              "food"
+            ],
+            "vulns": [
+              "chronic",
+              "elderly"
+            ],
+            "hazards": [],
+            "cls": "medium"
+          }
+        },
+        {
+          "text": "We are 15 people in Basti Noor. dialysis patient with us, need shelter.",
+          "pred": {
+            "people": 15,
+            "needs": [
+              "medical",
+              "shelter"
+            ],
+            "vulns": [
+              "chronic"
+            ],
+            "hazards": [],
+            "cls": "high"
+          },
+          "gt": {
+            "people": 15,
+            "needs": [
+              "shelter"
+            ],
+            "vulns": [
+              "chronic"
+            ],
+            "hazards": [],
+            "cls": "medium"
+          }
+        },
+        {
+          "text": "There are 2 of us close to Tehsil Office. out of food since yesterday, need drinking water, diabetic needs insulin.",
+          "pred": {
+            "people": 2,
+            "needs": [
+              "food",
+              "medical",
+              "water"
+            ],
+            "vulns": [
+              "chronic"
+            ],
+            "hazards": [],
+            "cls": "high"
+          },
+          "gt": {
+            "people": 2,
+            "needs": [
+              "food",
+              "water"
+            ],
+            "vulns": [
+              "chronic"
+            ],
+            "hazards": [],
+            "cls": "medium"
+          }
+        },
+        {
+          "text": "There are 2 of us Pir Wli Shrine ke paas. dialysis patient with us, trapped on the roof, buzurg hain saath, need rescue urgently, water is rising fast.",
+          "pred": {
+            "people": 2,
+            "needs": [
+              "medical",
+              "rescue"
+            ],
+            "vulns": [
+              "chronic",
+              "elderly"
+            ],
+            "hazards": [
+              "rising_water",
+              "trapped"
+            ],
+            "cls": "critical"
+          },
+          "gt": {
+            "people": 2,
+            "needs": [
+              "rescue"
+            ],
+            "vulns": [
+              "chronic",
+              "elderly"
+            ],
+            "hazards": [
+              "rising_water",
+              "trapped"
+            ],
+            "cls": "critical"
+          }
+        },
+        {
+          "text": "We are 25 people close to Bus Adda. water is rising fast, need rescue urgently, small children with us, diabetic needs insulin, elderly people with us. Please help.",
+          "pred": {
+            "people": 25,
+            "needs": [
+              "medical",
+              "rescue"
+            ],
+            "vulns": [
+              "child",
+              "chronic",
+              "elderly"
+            ],
+            "hazards": [
+              "rising_water"
+            ],
+            "cls": "critical"
+          },
+          "gt": {
+            "people": 25,
+            "needs": [
+              "rescue"
+            ],
+            "vulns": [
+              "child",
+              "chronic",
+              "elderly"
+            ],
+            "hazards": [
+              "rising_water"
+            ],
+            "cls": "critical"
+          }
+        },
+        {
+          "text": "8 villagers here in Dera Sultan. need evacuation, pani barh raha hai, phanse hue hain, dialysis patient with us. Jaldi madad karein.",
+          "pred": {
+            "people": 8,
+            "needs": [
+              "medical",
+              "rescue"
+            ],
+            "vulns": [
+              "chronic"
+            ],
+            "hazards": [
+              "rising_water",
+              "trapped"
+            ],
+            "cls": "critical"
+          },
+          "gt": {
+            "people": 8,
+            "needs": [
+              "rescue"
+            ],
+            "vulns": [
+              "chronic"
+            ],
+            "hazards": [
+              "rising_water",
+              "trapped"
+            ],
+            "cls": "critical"
+          }
+        },
+        {
+          "text": "Family of six in Chah Miran. no clean drinking water, diabetic needs insulin.",
+          "pred": {
+            "people": 6,
+            "needs": [
+              "medical",
+              "water"
+            ],
+            "vulns": [
+              "chronic"
+            ],
+            "hazards": [],
+            "cls": "high"
+          },
+          "gt": {
+            "people": 6,
+            "needs": [
+              "water"
+            ],
+            "vulns": [
+              "chronic"
+            ],
+            "hazards": [],
+            "cls": "medium"
+          }
+        },
+        {
+          "text": "Family of seven in Pul Bagar. need rescue urgently, dialysis patient with us, small children with us, trapped on the roof. Jaldi madad karein.",
+          "pred": {
+            "people": 7,
+            "needs": [
+              "medical",
+              "rescue"
+            ],
+            "vulns": [
+              "child",
+              "chronic"
+            ],
+            "hazards": [
+              "trapped"
+            ],
+            "cls": "critical"
+          },
+          "gt": {
+            "people": 7,
+            "needs": [
+              "rescue"
+            ],
+            "vulns": [
+              "child",
+              "chronic"
+            ],
+            "hazards": [
+              "trapped"
+            ],
+            "cls": "critical"
+          }
+        },
+        {
+          "text": "Me and 11 others. phanse hue hain, dialysis patient with us, hamein yahan se nikalo.",
+          "pred": {
+            "people": 12,
+            "needs": [
+              "medical",
+              "rescue"
+            ],
+            "vulns": [
+              "chronic"
+            ],
+            "hazards": [
+              "trapped"
+            ],
+            "cls": "critical"
+          },
+          "gt": {
+            "people": 12,
+            "needs": [
+              "rescue"
+            ],
+            "vulns": [
+              "chronic"
+            ],
+            "hazards": [
+              "trapped"
+            ],
+            "cls": "critical"
+          }
+        },
+        {
+          "text": "Family of two near Mauza Khokhar. pani barh raha hai, dialysis patient with us, need evacuation.",
+          "pred": {
+            "people": 2,
+            "needs": [
+              "medical",
+              "rescue"
+            ],
+            "vulns": [
+              "chronic"
+            ],
+            "hazards": [
+              "rising_water"
+            ],
+            "cls": "critical"
+          },
+          "gt": {
+            "people": 2,
+            "needs": [
+              "rescue"
+            ],
+            "vulns": [
+              "chronic"
+            ],
+            "hazards": [
+              "rising_water"
+            ],
+            "cls": "critical"
+          }
+        }
+      ]
+    }
+  },
+  "dedupe": {
+    "pairs": {
+      "tp": 51,
+      "fp": 38,
+      "fn": 0
+    },
+    "precision": 0.573,
+    "recall": 1.0,
+    "f1": 0.7286
+  },
+  "faults": [
+    {
+      "case": "solver_failure",
+      "seed": 201,
+      "status": "completed",
+      "recoveries": 1,
+      "failed_steps": [
+        "allocate_milp:error"
+      ],
+      "fallbacks_used": [
+        "triage_rules",
+        "allocate_greedy"
+      ],
+      "data_fixes": 0,
+      "final_plan_violations": 0
+    },
+    {
+      "case": "solver_failure",
+      "seed": 202,
+      "status": "completed",
+      "recoveries": 1,
+      "failed_steps": [
+        "allocate_milp:error"
+      ],
+      "fallbacks_used": [
+        "triage_rules",
+        "allocate_greedy"
+      ],
+      "data_fixes": 0,
+      "final_plan_violations": 0
+    },
+    {
+      "case": "routing_down",
+      "seed": 201,
+      "status": "completed",
+      "recoveries": 1,
+      "failed_steps": [
+        "route_road_graph:error"
+      ],
+      "fallbacks_used": [
+        "triage_rules",
+        "route_euclid",
+        "allocate_milp"
+      ],
+      "data_fixes": 0,
+      "final_plan_violations": 0
+    },
+    {
+      "case": "routing_down",
+      "seed": 202,
+      "status": "completed",
+      "recoveries": 1,
+      "failed_steps": [
+        "route_road_graph:error"
+      ],
+      "fallbacks_used": [
+        "triage_rules",
+        "route_euclid",
+        "allocate_milp"
+      ],
+      "data_fixes": 0,
+      "final_plan_violations": 0
+    },
+    {
+      "case": "solver+routing_down",
+      "seed": 201,
+      "status": "completed",
+      "recoveries": 2,
+      "failed_steps": [
+        "route_road_graph:error",
+        "allocate_milp:error"
+      ],
+      "fallbacks_used": [
+        "triage_rules",
+        "route_euclid",
+        "allocate_greedy"
+      ],
+      "data_fixes": 0,
+      "final_plan_violations": 0
+    },
+    {
+      "case": "solver+routing_down",
+      "seed": 202,
+      "status": "completed",
+      "recoveries": 2,
+      "failed_steps": [
+        "route_road_graph:error",
+        "allocate_milp:error"
+      ],
+      "fallbacks_used": [
+        "triage_rules",
+        "route_euclid",
+        "allocate_greedy"
+      ],
+      "data_fixes": 0,
+      "final_plan_violations": 0
+    },
+    {
+      "case": "corrupt_inventory",
+      "seed": 201,
+      "status": "completed",
+      "recoveries": 0,
+      "failed_steps": [],
+      "fallbacks_used": [
+        "triage_rules",
+        "allocate_milp"
+      ],
+      "data_fixes": 2,
+      "final_plan_violations": 0
+    },
+    {
+      "case": "corrupt_inventory",
+      "seed": 202,
+      "status": "completed",
+      "recoveries": 0,
+      "failed_steps": [],
+      "fallbacks_used": [
+        "triage_rules",
+        "allocate_milp"
+      ],
+      "data_fixes": 2,
+      "final_plan_violations": 0
+    },
+    {
+      "case": "llm_malformed_output",
+      "seed": 201,
+      "status": "completed",
+      "recoveries": 1,
+      "failed_steps": [
+        "triage_llm:error"
+      ],
+      "fallbacks_used": [
+        "triage_rules",
+        "allocate_milp"
+      ],
+      "data_fixes": 0,
+      "final_plan_violations": 0
+    },
+    {
+      "case": "llm_malformed_output",
+      "seed": 202,
+      "status": "completed",
+      "recoveries": 1,
+      "failed_steps": [
+        "triage_llm:error"
+      ],
+      "fallbacks_used": [
+        "triage_rules",
+        "allocate_milp"
+      ],
+      "data_fixes": 0,
+      "final_plan_violations": 0
+    },
+    {
+      "case": "forced_fcfs_baseline",
+      "seed": 201,
+      "status": "completed",
+      "recoveries": 0,
+      "failed_steps": [],
+      "fallbacks_used": [
+        "triage_rules"
+      ],
+      "data_fixes": 0,
+      "final_plan_violations": 0
+    },
+    {
+      "case": "forced_fcfs_baseline",
+      "seed": 202,
+      "status": "completed",
+      "recoveries": 1,
+      "failed_steps": [
+        "allocate_fcfs:rejected_by_verifier"
+      ],
+      "fallbacks_used": [
+        "triage_rules",
+        "allocate_milp"
+      ],
+      "data_fixes": 0,
+      "final_plan_violations": 0
+    }
+  ]
+}
